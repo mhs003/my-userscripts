@@ -13,7 +13,31 @@
 (function() {
     'use strict';
 
+    if (document.querySelector('#login_form')) {
+        return;
+    }
+
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // cleaning up disable ajax class from nav links
+    document.querySelectorAll('#topmenu .nav-item').forEach((e) => {
+       e.firstElementChild.classList.remove('disableAjax')
+    });
+    const menubar = document.querySelector('#floating_menubar');
+    const observer = new MutationObserver((mutationsList) => {
+        for (const mutation of mutationsList) {
+            if (mutation.type === 'childList') {
+                document.querySelectorAll('#topmenu .nav-item').forEach((e) => {
+                    e.firstElementChild.classList.remove('disableAjax')
+                });
+            }
+        }
+    });
+    observer.observe(menubar, {
+        childList: true,
+        subtree: false
+    });
+    // -----------
 
     handleKey("Ctrl+r", document, (e) => {
         const nodes = document.querySelector('.tools.d-print-none')?.childNodes;
