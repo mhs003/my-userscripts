@@ -15,7 +15,7 @@
 
     // enable-disable temporary mode
     handleKey("Ctrl+i", document, () => {
-        document.querySelector('[aria-label="Turn on temporary chat"]')?.click();
+        document.querySelector('[aria-label="Temporary chat"]')?.click();
         document.querySelector('[aria-label="Turn off temporary chat"]')?.click();
     });
 
@@ -60,7 +60,7 @@
 			return null;
 		}
 
-		const menuButton = document.querySelector('#conversation-header-actions button[data-testid="conversation-options-button"]');
+		const menuButton = document.querySelector('#_r_id_ button[aria-label="More"]');
 		if (!menuButton) return;
 
 		menuButton.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
